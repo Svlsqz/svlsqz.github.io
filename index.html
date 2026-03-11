@@ -1,0 +1,1283 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UPost — The Academic Network</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        :root {
+            --blue-950: #060d1f;
+            --blue-900: #0a1628;
+            --blue-800: #0f2040;
+            --blue-700: #143058;
+            --blue-600: #1a4070;
+            --blue-500: #1e52a0;
+            --blue-400: #2563eb;
+            --blue-300: #3b82f6;
+            --blue-200: #93c5fd;
+            --blue-100: #dbeafe;
+            --blue-50:  #eff6ff;
+            --white: #ffffff;
+            --gray-50:  #f8fafc;
+            --gray-100: #f1f5f9;
+            --gray-200: #e2e8f0;
+            --gray-300: #cbd5e1;
+            --gray-400: #94a3b8;
+            --gray-500: #64748b;
+            --gray-600: #475569;
+            --gray-700: #334155;
+            --gray-800: #1e293b;
+            --gray-900: #0f172a;
+            --accent: #06b6d4;
+            --accent2: #8b5cf6;
+            --green: #10b981;
+        }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: var(--white);
+            color: var(--gray-800);
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        h1, h2, h3, h4, h5 { font-family: 'Sora', sans-serif; }
+
+        /* ── NAV ── */
+        nav {
+            position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+            display: flex; align-items: center; justify-content: space-between;
+            padding: 0 5%; height: 68px;
+            background: rgba(255,255,255,0.85);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(226,232,240,0.6);
+            transition: box-shadow .3s;
+        }
+        nav.scrolled { box-shadow: 0 4px 24px rgba(15,23,42,.07); }
+
+        .nav-logo {
+            display: flex; align-items: center; gap: 10px;
+            font-family: 'Sora', sans-serif; font-weight: 700; font-size: 1.25rem;
+            color: var(--blue-900); text-decoration: none;
+        }
+        .nav-logo-icon {
+            width: 34px; height: 34px; border-radius: 10px;
+            background: linear-gradient(135deg, var(--blue-400), var(--accent));
+            display: flex; align-items: center; justify-content: center;
+            color: white; font-weight: 800; font-size: .85rem;
+            box-shadow: 0 4px 12px rgba(37,99,235,.35);
+        }
+
+        .nav-links { display: flex; gap: 32px; list-style: none; }
+        .nav-links a { text-decoration: none; font-size: .9rem; color: var(--gray-600); font-weight: 500; transition: color .2s; }
+        .nav-links a:hover { color: var(--blue-500); }
+
+        .nav-cta { display: flex; align-items: center; gap: 12px; }
+        .btn-ghost { background: none; border: 1.5px solid var(--gray-200); color: var(--gray-700); padding: 8px 18px; border-radius: 8px; font-family: 'DM Sans', sans-serif; font-size: .875rem; font-weight: 500; cursor: pointer; transition: all .2s; }
+        .btn-ghost:hover { border-color: var(--blue-300); color: var(--blue-500); }
+        .btn-primary { background: var(--blue-400); color: white; border: none; padding: 9px 20px; border-radius: 8px; font-family: 'Sora', sans-serif; font-size: .875rem; font-weight: 600; cursor: pointer; transition: all .2s; box-shadow: 0 2px 10px rgba(37,99,235,.3); }
+        .btn-primary:hover { background: var(--blue-500); transform: translateY(-1px); box-shadow: 0 4px 18px rgba(37,99,235,.4); }
+
+        /* ── HERO ── */
+        .hero {
+            position: relative; min-height: 100vh;
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+            padding: 120px 5% 80px;
+            overflow: hidden;
+            background: #fafbff;
+        }
+
+        .hero-bg {
+            position: absolute; inset: 0; pointer-events: none; overflow: hidden;
+        }
+        .hero-orb {
+            position: absolute; border-radius: 50%; filter: blur(80px); opacity: .45;
+        }
+        .hero-orb-1 { width: 700px; height: 700px; background: radial-gradient(circle, #bfdbfe, #dbeafe 40%, transparent 70%); top: -180px; left: -150px; }
+        .hero-orb-2 { width: 500px; height: 500px; background: radial-gradient(circle, #c7d2fe, #e0e7ff 40%, transparent 70%); top: 50px; right: -100px; }
+        .hero-orb-3 { width: 400px; height: 400px; background: radial-gradient(circle, #cffafe, #e0f2fe 40%, transparent 70%); bottom: -80px; left: 30%; }
+
+        .hero-badge {
+            display: inline-flex; align-items: center; gap: 8px;
+            background: rgba(37,99,235,.08); border: 1px solid rgba(37,99,235,.15);
+            color: var(--blue-500); border-radius: 100px; padding: 6px 16px;
+            font-size: .8rem; font-weight: 600; letter-spacing: .03em; text-transform: uppercase;
+            margin-bottom: 28px; animation: fadeUp .6s ease both;
+        }
+        .hero-badge-dot { width: 6px; height: 6px; background: var(--blue-400); border-radius: 50%; animation: pulse 2s infinite; }
+
+        @keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:.5;transform:scale(1.4)} }
+        @keyframes fadeUp { from{opacity:0;transform:translateY(20px)} to{opacity:1;transform:translateY(0)} }
+        @keyframes fadeIn { from{opacity:0} to{opacity:1} }
+        @keyframes slideUp { from{opacity:0;transform:translateY(40px)} to{opacity:1;transform:translateY(0)} }
+        @keyframes scaleIn { from{opacity:0;transform:scale(.92)} to{opacity:1;transform:scale(1)} }
+        @keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-12px)} }
+
+        .hero-content { text-align: center; max-width: 780px; position: relative; z-index: 2; }
+
+        .hero h1 {
+            font-size: clamp(2.8rem, 5.5vw, 4.2rem);
+            font-weight: 800; line-height: 1.1;
+            color: var(--gray-900); margin-bottom: 24px;
+            animation: fadeUp .7s .1s ease both;
+        }
+        .hero h1 span {
+            background: linear-gradient(135deg, var(--blue-400), var(--accent));
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+        }
+        .hero-sub {
+            font-size: 1.15rem; line-height: 1.7; color: var(--gray-500); max-width: 560px; margin: 0 auto 36px;
+            animation: fadeUp .7s .2s ease both;
+        }
+        .hero-actions {
+            display: flex; gap: 14px; justify-content: center; flex-wrap: wrap;
+            animation: fadeUp .7s .3s ease both;
+        }
+        .btn-hero-primary {
+            background: linear-gradient(135deg, var(--blue-400), #1d4ed8);
+            color: white; border: none; padding: 14px 32px; border-radius: 10px;
+            font-family: 'Sora', sans-serif; font-size: 1rem; font-weight: 600;
+            cursor: pointer; transition: all .25s;
+            box-shadow: 0 4px 20px rgba(37,99,235,.4), 0 1px 3px rgba(0,0,0,.1);
+            display: flex; align-items: center; gap: 8px;
+        }
+        .btn-hero-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(37,99,235,.5); }
+        .btn-hero-secondary {
+            background: white; color: var(--gray-700); border: 1.5px solid var(--gray-200);
+            padding: 14px 28px; border-radius: 10px;
+            font-family: 'DM Sans', sans-serif; font-size: 1rem; font-weight: 500;
+            cursor: pointer; transition: all .25s;
+            display: flex; align-items: center; gap: 8px;
+            box-shadow: 0 1px 4px rgba(0,0,0,.06);
+        }
+        .btn-hero-secondary:hover { border-color: var(--blue-200); transform: translateY(-2px); box-shadow: 0 4px 16px rgba(0,0,0,.1); }
+
+        .hero-stats {
+            display: flex; gap: 40px; justify-content: center; margin-top: 52px;
+            animation: fadeUp .7s .4s ease both;
+        }
+        .stat { text-align: center; }
+        .stat-number { font-family: 'Sora', sans-serif; font-size: 1.6rem; font-weight: 800; color: var(--gray-900); }
+        .stat-label { font-size: .78rem; color: var(--gray-400); text-transform: uppercase; letter-spacing: .05em; margin-top: 2px; font-weight: 500; }
+        .stat-divider { width: 1px; background: var(--gray-200); }
+
+        /* ── MOCKUP ── */
+        .mockup-section {
+            padding: 60px 5% 100px; background: #fafbff; position: relative;
+        }
+        .mockup-wrapper {
+            max-width: 1100px; margin: 0 auto; position: relative;
+            animation: scaleIn .8s .5s ease both;
+        }
+
+        .mockup-desktop {
+            background: var(--gray-900); border-radius: 16px 16px 0 0;
+            border: 8px solid var(--gray-800); box-shadow: 0 40px 80px rgba(15,23,42,.25), 0 0 0 1px rgba(255,255,255,.04);
+            overflow: hidden; position: relative;
+        }
+        .mockup-bar {
+            background: #1a2236; padding: 10px 16px; display: flex; align-items: center; gap: 8px;
+        }
+        .mockup-dot { width: 10px; height: 10px; border-radius: 50%; }
+        .mockup-dot.r { background: #ff5f57; }
+        .mockup-dot.y { background: #febc2e; }
+        .mockup-dot.g { background: #28c840; }
+        .mockup-url { flex: 1; background: rgba(255,255,255,.07); border-radius: 6px; height: 24px; margin: 0 20px; display: flex; align-items: center; padding: 0 10px; }
+        .mockup-url-text { font-size: .7rem; color: rgba(255,255,255,.4); font-family: 'DM Sans', sans-serif; }
+
+        .app-ui {
+            display: grid; grid-template-columns: 220px 1fr 260px; height: 460px; font-family: 'DM Sans', sans-serif;
+        }
+
+        /* Sidebar */
+        .app-sidebar {
+            background: #0d1626; padding: 16px 12px; display: flex; flex-direction: column; gap: 4px;
+            border-right: 1px solid rgba(255,255,255,.06);
+        }
+        .app-logo { display: flex; align-items: center; gap: 8px; padding: 8px; margin-bottom: 16px; }
+        .app-logo-box { width: 28px; height: 28px; border-radius: 7px; background: linear-gradient(135deg,var(--blue-400),var(--accent)); display:flex;align-items:center;justify-content:center; font-size:.65rem;font-weight:800;color:white; }
+        .app-logo-name { font-family:'Sora',sans-serif;font-size:.85rem;font-weight:700;color:white; }
+        .sidebar-label { font-size:.6rem;text-transform:uppercase;letter-spacing:.08em;color:rgba(255,255,255,.25);padding:8px 8px 4px;font-weight:600; }
+        .sidebar-item { display:flex;align-items:center;gap:8px;padding:7px 8px;border-radius:7px;cursor:pointer;transition:background .15s; }
+        .sidebar-item:hover, .sidebar-item.active { background:rgba(255,255,255,.07); }
+        .sidebar-item.active .si-icon { color:var(--blue-300); }
+        .si-icon { width:16px;height:16px;color:rgba(255,255,255,.4);flex-shrink:0; }
+        .si-text { font-size:.72rem;color:rgba(255,255,255,.6);font-weight:500; }
+        .sidebar-item.active .si-text { color:rgba(255,255,255,.9); }
+        .sidebar-badge { margin-left:auto;background:var(--blue-400);color:white;font-size:.55rem;font-weight:700;padding:1px 5px;border-radius:4px; }
+
+        /* Feed */
+        .app-feed { background:#f8fafc;overflow:hidden;display:flex;flex-direction:column; }
+        .feed-header { background:white;padding:14px 18px;border-bottom:1px solid var(--gray-200);display:flex;align-items:center;justify-content:space-between; }
+        .feed-title { font-family:'Sora',sans-serif;font-size:.85rem;font-weight:700;color:var(--gray-900); }
+        .feed-tabs { display:flex;gap:4px; }
+        .feed-tab { font-size:.65rem;padding:4px 10px;border-radius:5px;cursor:pointer;font-weight:500;color:var(--gray-500); }
+        .feed-tab.active { background:var(--blue-50);color:var(--blue-500);font-weight:600; }
+        .feed-scroll { padding:14px;display:flex;flex-direction:column;gap:10px;overflow:hidden; }
+        .post-card { background:white;border-radius:10px;border:1px solid var(--gray-200);padding:12px;box-shadow:0 1px 4px rgba(0,0,0,.04); }
+        .post-header { display:flex;align-items:center;gap:8px;margin-bottom:8px; }
+        .post-avatar { width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.6rem;font-weight:700;color:white;flex-shrink:0; }
+        .post-meta { flex:1; }
+        .post-name { font-size:.68rem;font-weight:600;color:var(--gray-800); }
+        .post-channel { font-size:.6rem;color:var(--gray-400); }
+        .post-badge { font-size:.55rem;padding:2px 6px;border-radius:4px;font-weight:600; }
+        .badge-official { background:#dbeafe;color:var(--blue-600); }
+        .badge-admin { background:#dcfce7;color:#166534; }
+        .post-body { font-size:.68rem;line-height:1.5;color:var(--gray-600); }
+        .post-actions { display:flex;gap:12px;margin-top:8px; }
+        .post-action { display:flex;align-items:center;gap:4px;font-size:.62rem;color:var(--gray-400);cursor:pointer; }
+        .post-img { width:100%;height:60px;background:linear-gradient(135deg,#dbeafe,#e0e7ff);border-radius:6px;margin-bottom:8px; display:flex;align-items:center;justify-content:center;}
+        .post-img-text{font-size:.65rem;color:var(--blue-400);font-weight:600;}
+
+        /* Right panel */
+        .app-right { background:white;border-left:1px solid var(--gray-200);padding:14px;display:flex;flex-direction:column;gap:12px;overflow:hidden; }
+        .panel-title { font-family:'Sora',sans-serif;font-size:.72rem;font-weight:700;color:var(--gray-900);margin-bottom:4px; }
+        .notif-item { display:flex;gap:8px;align-items:flex-start;padding:8px;border-radius:8px;background:var(--gray-50);border:1px solid var(--gray-100); }
+        .notif-icon { width:24px;height:24px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:.65rem;flex-shrink:0; }
+        .notif-text { font-size:.62rem;line-height:1.4;color:var(--gray-600); }
+        .notif-text strong { color:var(--gray-800); }
+        .notif-time { font-size:.55rem;color:var(--gray-400);margin-top:2px; }
+        .panel-divider { height:1px;background:var(--gray-100); }
+        .upcoming-item { display:flex;align-items:center;gap:8px;padding:6px 0; }
+        .upcoming-date { width:32px;height:32px;background:var(--blue-50);border-radius:7px;display:flex;flex-direction:column;align-items:center;justify-content:center; }
+        .upcoming-day { font-size:.65rem;font-weight:800;color:var(--blue-500);line-height:1; }
+        .upcoming-month { font-size:.5rem;color:var(--blue-300);text-transform:uppercase;font-weight:600; }
+        .upcoming-info { flex:1; }
+        .upcoming-name { font-size:.65rem;font-weight:600;color:var(--gray-800); }
+        .upcoming-sub { font-size:.58rem;color:var(--gray-400); }
+
+        .mockup-phone {
+            position: absolute; right: -50px; bottom: -30px;
+            width: 160px;
+            background: #1a1a2e; border-radius: 28px;
+            border: 5px solid #2a2a3e; box-shadow: 0 20px 60px rgba(0,0,0,.4);
+            overflow: hidden; z-index: 3;
+            animation: float 6s ease-in-out infinite;
+        }
+        .phone-notch { width: 60px; height: 16px; background: #1a1a2e; border-radius: 0 0 12px 12px; margin: 0 auto; position: relative; z-index: 2; }
+        .phone-screen { background: #f0f4ff; padding: 0 0 12px; }
+        .phone-status { background:#0d1626;padding:4px 10px;display:flex;justify-content:space-between;align-items:center; }
+        .phone-time{font-size:.5rem;color:white;font-weight:600;font-family:'Sora',sans-serif;}
+        .phone-icons{display:flex;gap:4px;}
+        .phone-icon-sm{width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,.4);}
+        .phone-app-header{background:var(--blue-500);padding:8px 10px;display:flex;align-items:center;gap:6px;}
+        .phone-app-title{font-size:.6rem;font-weight:700;color:white;font-family:'Sora',sans-serif;}
+        .phone-feed{padding:8px;display:flex;flex-direction:column;gap:6px;}
+        .phone-notif{background:white;border-radius:8px;padding:7px;border:1px solid rgba(37,99,235,.1);box-shadow:0 1px 4px rgba(0,0,0,.06);}
+        .phone-notif-header{display:flex;align-items:center;gap:5px;margin-bottom:4px;}
+        .phone-notif-icon{width:16px;height:16px;border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:.45rem;}
+        .phone-notif-name{font-size:.55rem;font-weight:600;color:var(--gray-800);}
+        .phone-notif-badge{margin-left:auto;font-size:.45rem;padding:1px 4px;border-radius:3px;font-weight:600;}
+        .phone-notif-text{font-size:.55rem;color:var(--gray-500);line-height:1.4;}
+        .phone-notif-time{font-size:.5rem;color:var(--gray-400);margin-top:2px;}
+
+        /* ── PROBLEM/SOLUTION BANNER ── */
+        .problem-banner {
+            background: linear-gradient(to right, #0f172a, #1e3a5f, #0f172a);
+            padding: 56px 5%; text-align: center;
+        }
+        .problem-banner h2 { font-size: 1.05rem; color: rgba(255,255,255,.5); font-weight: 400; font-family:'DM Sans',sans-serif; letter-spacing:.02em; margin-bottom: 36px; }
+        .logo-marquee { display: flex; gap: 40px; justify-content: center; flex-wrap: wrap; align-items: center; }
+        .marquee-item { display: flex; align-items: center; gap: 8px; opacity: .5; }
+        .marquee-item span { font-family:'Sora',sans-serif; font-weight: 600; color: white; font-size: .9rem; }
+        .marquee-logo { width: 24px; height: 24px; }
+
+        /* ── FEATURES ── */
+        .features-section { padding: 100px 5%; background: white; }
+        .section-header { text-align: center; max-width: 600px; margin: 0 auto 70px; }
+        .section-eyebrow { font-size: .75rem; font-weight: 700; color: var(--blue-500); letter-spacing: .1em; text-transform: uppercase; margin-bottom: 14px; display: block; }
+        .section-title { font-size: clamp(1.8rem, 3.5vw, 2.6rem); font-weight: 800; color: var(--gray-900); line-height: 1.2; margin-bottom: 16px; }
+        .section-sub { font-size: 1rem; color: var(--gray-500); line-height: 1.7; }
+
+        .features-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 24px; max-width: 1100px; margin: 0 auto; }
+        .feature-card {
+            background: var(--gray-50); border: 1px solid var(--gray-100);
+            border-radius: 16px; padding: 32px 28px;
+            transition: all .25s; cursor: default; position: relative; overflow: hidden;
+        }
+        .feature-card::before {
+            content: ''; position: absolute; inset: 0; opacity: 0;
+            background: linear-gradient(135deg, rgba(37,99,235,.04), rgba(6,182,212,.04));
+            transition: opacity .3s;
+        }
+        .feature-card:hover { transform: translateY(-4px); border-color: var(--blue-200); box-shadow: 0 12px 40px rgba(37,99,235,.1); }
+        .feature-card:hover::before { opacity: 1; }
+        .feature-icon {
+            width: 48px; height: 48px; border-radius: 12px; margin-bottom: 20px;
+            display: flex; align-items: center; justify-content: center; font-size: 1.3rem;
+        }
+        .feat-1 .feature-icon { background: linear-gradient(135deg, #dbeafe, #bfdbfe); }
+        .feat-2 .feature-icon { background: linear-gradient(135deg, #d1fae5, #a7f3d0); }
+        .feat-3 .feature-icon { background: linear-gradient(135deg, #ede9fe, #ddd6fe); }
+        .feat-4 .feature-icon { background: linear-gradient(135deg, #fef3c7, #fde68a); }
+        .feature-title { font-size: 1.05rem; font-weight: 700; color: var(--gray-900); margin-bottom: 10px; }
+        .feature-desc { font-size: .88rem; color: var(--gray-500); line-height: 1.65; }
+        .feature-tag { display: inline-block; margin-top: 14px; font-size: .7rem; font-weight: 600; padding: 3px 10px; border-radius: 100px; }
+        .feat-1 .feature-tag { background: #dbeafe; color: var(--blue-600); }
+        .feat-2 .feature-tag { background: #d1fae5; color: #065f46; }
+        .feat-3 .feature-tag { background: #ede9fe; color: #5b21b6; }
+        .feat-4 .feature-tag { background: #fef3c7; color: #92400e; }
+
+        /* ── HOW IT WORKS ── */
+        .hiw-section { padding: 100px 5%; background: #fafbff; }
+        .hiw-steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; max-width: 900px; margin: 0 auto; }
+        .hiw-step { text-align: center; position: relative; }
+        .hiw-step::after {
+            content: '';
+            position: absolute; top: 28px; left: calc(50% + 40px); right: calc(-50% + 40px);
+            height: 2px; background: linear-gradient(to right, var(--blue-200), var(--blue-100));
+        }
+        .hiw-step:last-child::after { display: none; }
+        .hiw-step-num {
+            width: 56px; height: 56px; border-radius: 50%; margin: 0 auto 20px;
+            background: linear-gradient(135deg, var(--blue-400), var(--accent));
+            display: flex; align-items: center; justify-content: center;
+            font-family: 'Sora', sans-serif; font-size: 1.1rem; font-weight: 800; color: white;
+            box-shadow: 0 8px 24px rgba(37,99,235,.35); position: relative; z-index: 1;
+        }
+        .hiw-step h3 { font-size: 1rem; font-weight: 700; color: var(--gray-900); margin-bottom: 10px; }
+        .hiw-step p { font-size: .875rem; color: var(--gray-500); line-height: 1.65; }
+
+        /* ── AUDIENCE ── */
+        .audience-section { padding: 100px 5%; background: white; }
+        .audience-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; max-width: 900px; margin: 0 auto; }
+        .audience-card {
+            border-radius: 20px; padding: 40px; position: relative; overflow: hidden;
+            display: flex; flex-direction: column; justify-content: space-between; min-height: 260px;
+            transition: transform .25s; cursor: default;
+        }
+        .audience-card:hover { transform: translateY(-4px); }
+        .audience-card.universities { background: linear-gradient(135deg, #0f2040 0%, #1e3a8a 50%, #1e40af 100%); }
+        .audience-card.schools { background: linear-gradient(135deg, #064e3b 0%, #065f46 50%, #047857 100%); }
+        .audience-card h3 { font-size: 1.35rem; font-weight: 800; color: white; margin-bottom: 8px; }
+        .audience-card p { font-size: .875rem; color: rgba(255,255,255,.65); line-height: 1.6; }
+        .audience-icon { font-size: 2.5rem; margin-bottom: 16px; }
+        .audience-stat { display: flex; gap: 20px; margin-top: 24px; }
+        .aud-stat-item { background: rgba(255,255,255,.1); border-radius: 10px; padding: 10px 14px; backdrop-filter: blur(10px); }
+        .aud-stat-num { font-family:'Sora',sans-serif; font-size: 1.2rem; font-weight: 800; color: white; }
+        .aud-stat-label { font-size: .6rem; color: rgba(255,255,255,.5); text-transform: uppercase; letter-spacing: .06em; font-weight: 600; }
+        .audience-bg-glow { position: absolute; width: 250px; height: 250px; border-radius: 50%; background: rgba(255,255,255,.05); right: -60px; bottom: -60px; pointer-events: none; }
+
+        /* ── TESTIMONIALS/STATS ── */
+        .social-section { padding: 80px 5%; background: #fafbff; }
+        .stats-row { display: flex; gap: 0; max-width: 900px; margin: 0 auto 60px; border: 1px solid var(--gray-200); border-radius: 16px; overflow: hidden; box-shadow: 0 4px 24px rgba(0,0,0,.05); }
+        .stat-block { flex: 1; padding: 36px 28px; text-align: center; background: white; border-right: 1px solid var(--gray-200); }
+        .stat-block:last-child { border-right: none; }
+        .stat-big { font-family:'Sora',sans-serif; font-size: 2.2rem; font-weight: 800; color: var(--blue-500); line-height: 1; margin-bottom: 6px; }
+        .stat-desc { font-size: .82rem; color: var(--gray-500); font-weight: 500; }
+
+        .testimonials-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; max-width: 1000px; margin: 0 auto; }
+        .testimonial-card {
+            background: white; border: 1px solid var(--gray-200); border-radius: 14px; padding: 24px;
+            box-shadow: 0 2px 12px rgba(0,0,0,.04); transition: all .2s;
+        }
+        .testimonial-card:hover { transform: translateY(-3px); box-shadow: 0 8px 28px rgba(0,0,0,.09); }
+        .testimonial-stars { color: #f59e0b; font-size: .85rem; margin-bottom: 12px; }
+        .testimonial-text { font-size: .875rem; color: var(--gray-600); line-height: 1.65; margin-bottom: 16px; font-style: italic; }
+        .testimonial-author { display: flex; align-items: center; gap: 10px; }
+        .testimonial-avatar { width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: .75rem; font-weight: 700; color: white; }
+        .testimonial-name { font-size: .8rem; font-weight: 600; color: var(--gray-800); }
+        .testimonial-role { font-size: .72rem; color: var(--gray-400); }
+
+        /* ── PRICING ── */
+        .pricing-section { padding: 100px 5%; background: white; }
+        .pricing-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; max-width: 980px; margin: 0 auto; }
+        .pricing-card {
+            border-radius: 20px; padding: 36px 30px; border: 1.5px solid var(--gray-200);
+            background: white; position: relative; transition: all .25s; overflow: hidden;
+        }
+        .pricing-card:hover { transform: translateY(-4px); box-shadow: 0 16px 48px rgba(37,99,235,.12); }
+        .pricing-card.featured {
+            background: linear-gradient(160deg, #1e3a8a 0%, #1d4ed8 50%, #2563eb 100%);
+            border-color: transparent; box-shadow: 0 20px 60px rgba(37,99,235,.35);
+            transform: scale(1.02);
+        }
+        .pricing-card.featured:hover { transform: scale(1.02) translateY(-4px); }
+        .pricing-badge {
+            position: absolute; top: 20px; right: 20px;
+            background: linear-gradient(135deg, #f59e0b, #fbbf24);
+            color: #451a03; font-size: .65rem; font-weight: 800; padding: 4px 10px; border-radius: 100px; text-transform: uppercase; letter-spacing: .05em;
+        }
+        .pricing-plan { font-size: .75rem; font-weight: 700; color: var(--gray-500); text-transform: uppercase; letter-spacing: .1em; margin-bottom: 10px; }
+        .pricing-card.featured .pricing-plan { color: rgba(255,255,255,.6); }
+        .pricing-price { display: flex; align-items: baseline; gap: 4px; margin-bottom: 6px; }
+        .price-currency { font-family:'Sora',sans-serif; font-size: 1.1rem; font-weight: 600; color: var(--gray-500); }
+        .price-amount { font-family:'Sora',sans-serif; font-size: 2.5rem; font-weight: 800; color: var(--gray-900); line-height: 1; }
+        .price-period { font-size: .8rem; color: var(--gray-400); }
+        .pricing-card.featured .price-currency,
+        .pricing-card.featured .price-amount { color: white; }
+        .pricing-card.featured .price-period { color: rgba(255,255,255,.5); }
+        .pricing-desc { font-size: .82rem; color: var(--gray-500); margin-bottom: 24px; }
+        .pricing-card.featured .pricing-desc { color: rgba(255,255,255,.65); }
+        .pricing-features { list-style: none; display: flex; flex-direction: column; gap: 10px; margin-bottom: 28px; }
+        .pricing-features li { display: flex; align-items: flex-start; gap: 10px; font-size: .83rem; color: var(--gray-600); }
+        .pricing-card.featured .pricing-features li { color: rgba(255,255,255,.8); }
+        .pricing-check { width: 17px; height: 17px; border-radius: 50%; background: var(--green); display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 1px; }
+        .pricing-card.featured .pricing-check { background: rgba(255,255,255,.25); }
+        .pricing-check::after { content: '✓'; font-size: .55rem; color: white; font-weight: 800; }
+        .pricing-cta {
+            width: 100%; padding: 12px; border-radius: 10px; border: none; cursor: pointer;
+            font-family: 'Sora', sans-serif; font-size: .875rem; font-weight: 600; transition: all .2s;
+        }
+        .pricing-cta-outline { background: var(--gray-50); color: var(--gray-700); border: 1.5px solid var(--gray-200); }
+        .pricing-cta-outline:hover { background: var(--blue-50); border-color: var(--blue-300); color: var(--blue-600); }
+        .pricing-cta-white { background: white; color: var(--blue-600); }
+        .pricing-cta-white:hover { background: var(--blue-50); }
+
+        /* ── CTA SECTION ── */
+        .cta-section {
+            padding: 100px 5%; text-align: center;
+            background: linear-gradient(160deg, #060d1f 0%, #0f2040 40%, #1e3a8a 100%);
+            position: relative; overflow: hidden;
+        }
+        .cta-bg-orb-1 { position: absolute; width: 500px; height: 500px; border-radius: 50%; background: radial-gradient(circle, rgba(37,99,235,.3), transparent 70%); top: -200px; left: -100px; pointer-events: none; }
+        .cta-bg-orb-2 { position: absolute; width: 400px; height: 400px; border-radius: 50%; background: radial-gradient(circle, rgba(6,182,212,.2), transparent 70%); bottom: -150px; right: -50px; pointer-events: none; }
+        .cta-section h2 { font-size: clamp(2rem, 4vw, 3rem); font-weight: 800; color: white; margin-bottom: 16px; position: relative; z-index: 1; }
+        .cta-section p { font-size: 1.05rem; color: rgba(255,255,255,.55); margin-bottom: 36px; position: relative; z-index: 1; }
+        .cta-actions { display: flex; gap: 14px; justify-content: center; position: relative; z-index: 1; }
+        .btn-cta-primary { background: white; color: var(--blue-600); border: none; padding: 14px 32px; border-radius: 10px; font-family:'Sora',sans-serif; font-size: 1rem; font-weight: 700; cursor: pointer; transition: all .2s; box-shadow: 0 4px 20px rgba(255,255,255,.2); }
+        .btn-cta-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 32px rgba(255,255,255,.3); }
+        .btn-cta-ghost { background: transparent; color: rgba(255,255,255,.7); border: 1.5px solid rgba(255,255,255,.2); padding: 14px 28px; border-radius: 10px; font-family:'DM Sans',sans-serif; font-size: 1rem; font-weight: 500; cursor: pointer; transition: all .2s; }
+        .btn-cta-ghost:hover { border-color: rgba(255,255,255,.5); color: white; }
+
+        /* ── FOOTER ── */
+        footer {
+            background: var(--gray-900); padding: 60px 5% 36px;
+            color: rgba(255,255,255,.5);
+        }
+        .footer-top { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 40px; margin-bottom: 48px; }
+        .footer-brand p { font-size: .83rem; line-height: 1.7; color: rgba(255,255,255,.4); margin-top: 14px; max-width: 240px; }
+        .footer-col-title { font-family:'Sora',sans-serif; font-size: .75rem; font-weight: 700; color: rgba(255,255,255,.7); text-transform: uppercase; letter-spacing: .08em; margin-bottom: 16px; }
+        .footer-links { list-style: none; display: flex; flex-direction: column; gap: 9px; }
+        .footer-links a { text-decoration: none; font-size: .82rem; color: rgba(255,255,255,.4); transition: color .2s; }
+        .footer-links a:hover { color: rgba(255,255,255,.85); }
+        .footer-divider { height: 1px; background: rgba(255,255,255,.06); margin-bottom: 28px; }
+        .footer-bottom { display: flex; align-items: center; justify-content: space-between; }
+        .footer-copy { font-size: .78rem; }
+        .footer-socials { display: flex; gap: 10px; }
+        .social-icon {
+            width: 34px; height: 34px; border-radius: 8px; background: rgba(255,255,255,.07);
+            display: flex; align-items: center; justify-content: center;
+            border: 1px solid rgba(255,255,255,.08); color: rgba(255,255,255,.5);
+            cursor: pointer; transition: all .2s; font-size: .75rem; text-decoration: none;
+        }
+        .social-icon:hover { background: rgba(255,255,255,.12); color: white; transform: translateY(-2px); }
+        .footer-legal { display: flex; gap: 20px; }
+        .footer-legal a { font-size: .75rem; color: rgba(255,255,255,.3); text-decoration: none; transition: color .2s; }
+        .footer-legal a:hover { color: rgba(255,255,255,.7); }
+
+        /* ── SCROLL ANIMATIONS ── */
+        .reveal { opacity: 0; transform: translateY(30px); transition: opacity .7s ease, transform .7s ease; }
+        .reveal.visible { opacity: 1; transform: translateY(0); }
+
+        /* ── PROBLEM STRIP ── */
+        .problem-strip {
+            background: white; padding: 40px 5%; border-top: 1px solid var(--gray-100); border-bottom: 1px solid var(--gray-100);
+        }
+        .problem-strip-inner { max-width: 900px; margin: 0 auto; display: flex; align-items: center; gap: 40px; }
+        .problem-vs { flex: 1; display: flex; flex-direction: column; gap: 10px; }
+        .problem-item, .solution-item {
+            display: flex; align-items: center; gap: 12px; padding: 14px 18px; border-radius: 12px;
+            font-size: .875rem; font-weight: 500;
+        }
+        .problem-item { background: #fef2f2; color: #991b1b; border: 1px solid #fecaca; }
+        .solution-item { background: #f0fdf4; color: #166534; border: 1px solid #bbf7d0; }
+        .vs-arrow { font-size: 2rem; color: var(--gray-300); flex-shrink: 0; }
+        .vs-label { width: 56px; height: 56px; border-radius: 50%; background: linear-gradient(135deg, var(--blue-400), var(--accent)); display: flex; align-items: center; justify-content: center; font-family:'Sora',sans-serif; font-size: .75rem; font-weight: 800; color: white; box-shadow: 0 4px 14px rgba(37,99,235,.3); flex-shrink: 0; }
+
+        /* SVG icons inline */
+        svg.icon { width: 20px; height: 20px; }
+
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .hero h1 { font-size: 2.2rem; }
+            .mockup-phone { display: none; }
+            .app-right { display: none; }
+            .app-ui { grid-template-columns: 180px 1fr; }
+            .features-grid, .pricing-grid, .testimonials-grid, .audience-grid, .hiw-steps { grid-template-columns: 1fr; }
+            .footer-top { grid-template-columns: 1fr 1fr; }
+            .hero-stats { gap: 20px; }
+            .stats-row { flex-direction: column; }
+            .stat-block { border-right: none; border-bottom: 1px solid var(--gray-200); }
+            .stat-block:last-child { border-bottom: none; }
+            .problem-strip-inner { flex-direction: column; }
+            .hiw-step::after { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+    <a class="nav-logo" href="#">
+        <div class="nav-logo-icon">UP</div>
+        UPost
+    </a>
+    <ul class="nav-links">
+        <li><a href="#features">Funciones</a></li>
+        <li><a href="#how-it-works">Cómo funciona</a></li>
+        <li><a href="#pricing">Planes</a></li>
+        <li><a href="#testimonials">Historias</a></li>
+    </ul>
+
+    <div class="nav-cta">
+        <button class="btn-ghost">Iniciar sesión</button>
+        <button class="btn-primary">Comenzar →</button>
+    </div>
+
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+    <div class="hero-bg">
+        <div class="hero-orb hero-orb-1"></div>
+        <div class="hero-orb hero-orb-2"></div>
+        <div class="hero-orb hero-orb-3"></div>
+    </div>
+    <div class="hero-content">
+        <div class="hero-badge"><span class="hero-badge-dot"></span> Ahora en acceso anticipado — 40+ universidades</div>
+
+        <h1>La comunicación universitaria<br><span>por fin tiene un hogar.</span></h1>
+
+        <p class="hero-sub">
+            Deja de perderte entre más de 30 grupos de WhatsApp.
+            UPost centraliza todos los anuncios, actualizaciones de cursos
+            y eventos del campus en una sola red académica inteligente.
+        </p>
+
+        <div class="hero-actions">
+            <button class="btn-hero-primary">
+                <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+                Comenzar Gratis
+            </button>
+            <button class="btn-hero-secondary">
+                <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8"/></svg>
+                Ver Demo
+            </button>
+        </div>
+        <div class="hero-stats">
+            <div class="stat"><div class="stat-number">40+</div><div class="stat-label">Universidades</div></div>
+            <div class="stat-divider"></div>
+            <div class="stat"><div class="stat-number">120K</div><div class="stat-label">Estudiantes</div></div>
+            <div class="stat-divider"></div>
+            <div class="stat"><div class="stat-number">98%</div><div class="stat-label">Satisfacción</div></div>
+            <div class="stat-divider"></div>
+            <div class="stat"><div class="stat-number">3x</div><div class="stat-label">Información</div></div>
+        </div>
+    </div>
+</section>
+
+<!-- APP MOCKUP -->
+<section class="mockup-section">
+    <div class="mockup-wrapper">
+        <div class="mockup-desktop">
+            <div class="mockup-bar">
+                <div class="mockup-dot r"></div>
+                <div class="mockup-dot y"></div>
+                <div class="mockup-dot g"></div>
+                <div class="mockup-url"><span class="mockup-url-text">🔒 app.upost.io/dashboard</span></div>
+            </div>
+            <div class="app-ui">
+                <!-- Sidebar -->
+                <div class="app-sidebar">
+                    <div class="app-logo">
+                        <div class="app-logo-box">UP</div>
+                        <span class="app-logo-name">UPost</span>
+                    </div>
+                    <div class="sidebar-label">Main</div>
+                    <div class="sidebar-item active">
+                        <svg class="si-icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+                        <span class="si-text">Dashboard</span>
+                    </div>
+                    <div class="sidebar-item">
+                        <svg class="si-icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+                        <span class="si-text">Canales</span>
+                        <span class="sidebar-badge">12</span>
+                    </div>
+                    <div class="sidebar-item">
+                        <svg class="si-icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9M13.73 21a2 2 0 01-3.46 0"/></svg>
+                        <span class="si-text">Notificaciones</span>
+                        <span class="sidebar-badge">5</span>
+                    </div>
+                    <div class="sidebar-item">
+                        <svg class="si-icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg>
+                        <span class="si-text">Grupos</span>
+                    </div>
+                    <div class="sidebar-label">Academico</div>
+                    <div class="sidebar-item">
+                        <svg class="si-icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 016.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"/></svg>
+                        <span class="si-text">Mis Cursos</span>
+                    </div>
+                    <div class="sidebar-item">
+                        <svg class="si-icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                        <span class="si-text">Eventos</span>
+                    </div>
+                    <div class="sidebar-item">
+                        <svg class="si-icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 002 1.61h9.72a2 2 0 002-1.61L23 6H6"/></svg>
+                        <span class="si-text">Marketplace</span>
+                    </div>
+                </div>
+                <!-- Feed -->
+                <div class="app-feed">
+                    <div class="feed-header">
+                        <span class="feed-title">📢 University Feed</span>
+                        <div class="feed-tabs">
+                            <span class="feed-tab active">Todos</span>
+                            <span class="feed-tab">Oficial</span>
+                            <span class="feed-tab">Cursos</span>
+                        </div>
+                    </div>
+                    <div class="feed-scroll">
+                        <div class="post-card">
+                            <div class="post-header">
+                                <div class="post-avatar" style="background:linear-gradient(135deg,#1e40af,#3b82f6);">🏛️</div>
+                                <div class="post-meta">
+                                    <div class="post-name">Registrar's Office</div>
+                                    <div class="post-channel">📣 Canal Oficial</div>
+                                </div>
+                                <span class="post-badge badge-official">✓ Oficial</span>
+                            </div>
+                            <div class="post-body">📅 <strong>Recordatorio de inscripción:</strong> La inscripción a los cursos de otoño de 2025 abre el lunes 10 de marzo a las 9:00 a. m. Se recomienda a los estudiantes que revisen su plan académico con su asesor antes de inscribirse.</div>
+                            <div class="post-actions">
+                                <div class="post-action">👍 <span>142</span></div>
+                                <div class="post-action">💬 <span>23 comentarios</span></div>
+                                <div class="post-action">🔔 <span>Guardar</span></div>
+                            </div>
+                        </div>
+                        <div class="post-card">
+                            <div class="post-header">
+                                <div class="post-avatar" style="background:linear-gradient(135deg,#7c3aed,#a78bfa);">⚗️</div>
+                                <div class="post-meta">
+                                    <div class="post-name">Dr. María González</div>
+                                    <div class="post-channel">📚 CHEM-301 · Quimica Organica</div>
+                                </div>
+                                <span class="post-badge badge-admin">Profesor</span>
+                            </div>
+                            <div class="post-img"><span class="post-img-text">📎 Lecture_Week8_Reactions.pdf — 2.4 MB</span></div>
+                            <div class="post-body">Ya están subidas las diapositivas de la clase de esta semana. Céntrese en las secciones 3 y 4 para el examen del jueves. El horario de atención se ha ampliado esta semana: martes y jueves de 15:00 a 17:00.</div>
+                            <div class="post-actions">
+                                <div class="post-action">👍 <span>87</span></div>
+                                <div class="post-action">💬 <span>11 respuestas</span></div>
+                                <div class="post-action">⬇️ <span>Descargar</span></div>
+                            </div>
+                        </div>
+                        <div class="post-card">
+                            <div class="post-header">
+                                <div class="post-avatar" style="background:linear-gradient(135deg,#065f46,#10b981);">🎓</div>
+                                <div class="post-meta">
+                                    <div class="post-name">Consejo Estudiantil</div>
+                                    <div class="post-channel">🎭 La vida en el campus</div>
+                                </div>
+                            </div>
+                            <div class="post-body">🎊 <strong>Spring Fest 2025</strong> ¡Este viernes en el patio principal! Camiones de comida, música en vivo y puestos de feria de empleo. Entrada gratuita para todos los estudiantes matriculados con su credencial QR de UPost.</div>
+                            <div class="post-actions">
+                                <div class="post-action">❤️ <span>312</span></div>
+                                <div class="post-action">💬 <span>56 going</span></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Right Panel -->
+                <div class="app-right">
+                    <div>
+                        <div class="panel-title">🔔 Alertas</div>
+                        <div style="display:flex;flex-direction:column;gap:7px;margin-top:8px;">
+                            <div class="notif-item">
+                                <div class="notif-icon" style="background:#dbeafe;">📅</div>
+                                <div>
+                                    <div class="notif-text"><strong>Se abre la inscripción</strong> en 2 días. Añadir al calendario.</div>
+                                    <div class="notif-time">hace 2h · Prioridad</div>
+                                </div>
+                            </div>
+                            <div class="notif-item">
+                                <div class="notif-icon" style="background:#fef3c7;">📝</div>
+                                <div>
+                                    <div class="notif-text"><strong>CHEM-301 midterm</strong> este Jueves. Grupo de estudio abierto.</div>
+                                    <div class="notif-time">hace 5h</div>
+                                </div>
+                            </div>
+                            <div class="notif-item">
+                                <div class="notif-icon" style="background:#d1fae5;">💰</div>
+                                <div>
+                                    <div class="notif-text"><strong>Nueva Lista</strong> en marketplace: Calc textbook $18.</div>
+                                    <div class="notif-time">hace 1d</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="panel-divider"></div>
+                    <div>
+                        <div class="panel-title">📆 Próximos eventos</div>
+                        <div style="display:flex;flex-direction:column;gap:4px;margin-top:8px;">
+                            <div class="upcoming-item">
+                                <div class="upcoming-date"><div class="upcoming-day">10</div><div class="upcoming-month">MAR</div></div>
+                                <div class="upcoming-info">
+                                    <div class="upcoming-name">Course Enrollment</div>
+                                    <div class="upcoming-sub">Registrar · 9:00 AM</div>
+                                </div>
+                            </div>
+                            <div class="upcoming-item">
+                                <div class="upcoming-date" style="background:#fef3c7;"><div class="upcoming-day" style="color:#92400e;">13</div><div class="upcoming-month" style="color:#d97706;">MAR</div></div>
+                                <div class="upcoming-info">
+                                    <div class="upcoming-name">CHEM-301 Midterm</div>
+                                    <div class="upcoming-sub">Curso 204 · 2:00 PM</div>
+                                </div>
+                            </div>
+                            <div class="upcoming-item">
+                                <div class="upcoming-date" style="background:#d1fae5;"><div class="upcoming-day" style="color:#065f46;">14</div><div class="upcoming-month" style="color:#10b981;">MAR</div></div>
+                                <div class="upcoming-info">
+                                    <div class="upcoming-name">Spring Fest 2025</div>
+                                    <div class="upcoming-sub">Main Quad · Todo el Día</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Phone mockup -->
+        <div class="mockup-phone">
+            <div class="phone-notch"></div>
+            <div class="phone-screen">
+                <div class="phone-status">
+                    <span class="phone-time">9:41</span>
+                    <div class="phone-icons">
+                        <div class="phone-icon-sm"></div>
+                        <div class="phone-icon-sm"></div>
+                        <div class="phone-icon-sm"></div>
+                    </div>
+                </div>
+                <div class="phone-app-header">
+                    <div style="width:18px;height:18px;border-radius:5px;background:rgba(255,255,255,.25);display:flex;align-items:center;justify-content:center;font-size:.5rem;font-weight:800;color:white;">UP</div>
+                    <span class="phone-app-title">UPost</span>
+                    <div style="margin-left:auto;background:rgba(255,255,255,.2);border-radius:50%;width:16px;height:16px;display:flex;align-items:center;justify-content:center;font-size:.5rem;color:white;">5</div>
+                </div>
+                <div class="phone-feed">
+                    <div class="phone-notif">
+                        <div class="phone-notif-header">
+                            <div class="phone-notif-icon" style="background:#dbeafe;">🏛️</div>
+                            <span class="phone-notif-name">Registrar</span>
+                            <span class="phone-notif-badge" style="background:#dbeafe;color:#1e40af;">Official</span>
+                        </div>
+                        <div class="phone-notif-text">📅 La inscripción abre el lunes a las 9:00 a. m. Consulta tu plan académico ahora.</div>
+                        <div class="phone-notif-time">hace 2h</div>
+                    </div>
+                    <div class="phone-notif">
+                        <div class="phone-notif-header">
+                            <div class="phone-notif-icon" style="background:#ede9fe;">⚗️</div>
+                            <span class="phone-notif-name">CHEM-301</span>
+                            <span class="phone-notif-badge" style="background:#ede9fe;color:#5b21b6;">Prof</span>
+                        </div>
+                        <div class="phone-notif-text">📎 Week 8 slides uploaded. Exam Thursday!</div>
+                        <div class="phone-notif-time">hace 5h</div>
+                    </div>
+                    <div class="phone-notif">
+                        <div class="phone-notif-header">
+                            <div class="phone-notif-icon" style="background:#d1fae5;">🎭</div>
+                            <span class="phone-notif-name">Vida en el Campus</span>
+                        </div>
+                        <div class="phone-notif-text">🎊 Spring Fest este Viernes! Entrada Gratis con QR.</div>
+                        <div class="phone-notif-time">hace 1d</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- PROBLEM/SOLUTION STRIP -->
+<div class="problem-strip reveal">
+    <div class="problem-strip-inner">
+        <div class="problem-vs">
+            <div class="problem-item">❌ 30+ grupos de WhatsApp por semestre</div>
+            <div class="problem-item">❌ Anuncios importantes perdidos entre los mensajes</div>
+            <div class="problem-item">❌ Sin verificación de roles — cualquiera puede publicar</div>
+            <div class="problem-item">❌ Archivos eliminados después de 30 días</div>
+        </div>
+        <div class="vs-label">VS</div>
+        <div class="problem-vs">
+            <div class="solution-item">✅ Una red académica unificada</div>
+            <div class="solution-item">✅ Notificaciones inteligentes con prioridad</div>
+            <div class="solution-item">✅ Profesores y personal verificados</div>
+            <div class="solution-item">✅ Archivo permanente con búsqueda</div>
+        </div>
+    </div>
+</div>
+
+<!-- TRUSTED BY -->
+<div class="problem-banner">
+    <h2>Clientes Potenciales</h2>
+    <div class="logo-marquee">
+        <div class="marquee-item"><span>UPB</span></div>
+        <div class="marquee-item"><span>UCB</span></div>
+        <div class="marquee-item"><span>UPSA</span></div>
+        <div class="marquee-item"><span>Univalle</span></div>
+        <div class="marquee-item"><span>Unifranz</span></div>
+        <div class="marquee-item"><span>Universidad La Salle</span></div>
+        <div class="marquee-item"><span>UPDS</span></div>
+    </div>
+</div>
+
+<!-- FEATURES -->
+<section class="features-section" id="features">
+    <div class="section-header reveal">
+        <span class="section-eyebrow">Funciones</span>
+        <h2 class="section-title">Todo lo que tu campus necesita para comunicarse</h2>
+        <p class="section-sub">Diseñado específicamente para instituciones académicas, adaptado a la forma en que estudiantes y docentes realmente trabajan.</p>
+    </div>
+
+    <div class="features-grid">
+
+        <div class="feature-card feat-1 reveal">
+            <div class="feature-icon">📣</div>
+            <h3 class="feature-title">Canales oficiales</h3>
+            <p class="feature-desc">
+                Canales verificados para departamentos, profesores, organizaciones estudiantiles y administración.
+                Sin suplantaciones ni ruido — solo información legítima.
+            </p>
+            <span class="feature-tag">Publicación con roles verificados</span>
+        </div>
+
+        <div class="feature-card feat-2 reveal">
+            <div class="feature-icon">🔔</div>
+            <h3 class="feature-title">Notificaciones inteligentes</h3>
+            <p class="feature-desc">
+                Alertas priorizadas con IA para que nunca pierdas un plazo, actualización de examen o anuncio importante,
+                mientras el sistema filtra automáticamente los mensajes irrelevantes.
+            </p>
+            <span class="feature-tag">Prioridad impulsada por IA</span>
+        </div>
+
+        <div class="feature-card feat-3 reveal">
+            <div class="feature-icon">🛡️</div>
+            <h3 class="feature-title">Permisos por rol</h3>
+            <p class="feature-desc">
+                Control de acceso detallado para estudiantes, profesores, coordinadores y administradores.
+                Cada rol ve exactamente lo que necesita, nada más.
+            </p>
+            <span class="feature-tag">Seguridad empresarial</span>
+        </div>
+
+        <div class="feature-card feat-4 reveal">
+            <div class="feature-icon">🛒</div>
+            <h3 class="feature-title">Marketplace estudiantil</h3>
+            <p class="feature-desc">
+                Compra, vende e intercambia libros, apuntes y materiales académicos dentro de tu comunidad universitaria verificada.
+                Seguro, local y pensado para estudiantes.
+            </p>
+            <span class="feature-tag">Entre estudiantes</span>
+        </div>
+
+    </div>
+</section>
+
+
+<!-- HOW IT WORKS -->
+<section class="hiw-section" id="how-it-works">
+    <div class="section-header reveal">
+        <span class="section-eyebrow">Cómo funciona</span>
+        <h2 class="section-title">Listo en solo 3 pasos</h2>
+        <p class="section-sub">Tu institución puede estar activa en UPost en menos de una semana con migración de datos y soporte de implementación.</p>
+    </div>
+
+    <div class="hiw-steps">
+
+        <div class="hiw-step reveal">
+            <div class="hiw-step-num">1</div>
+            <h3>Configuración de la institución</h3>
+            <p>
+                El equipo de TI configura la red de tu universidad, importa los grupos existentes
+                y establece los permisos por rol mediante integración con SSO.
+            </p>
+        </div>
+
+        <div class="hiw-step reveal">
+            <div class="hiw-step-num">2</div>
+            <h3>Incorporación de estudiantes</h3>
+            <p>
+                Los estudiantes se registran con su correo institucional.
+                La inscripción automática a cursos, departamentos y canales oficiales
+                ocurre de forma inmediata.
+            </p>
+        </div>
+
+        <div class="hiw-step reveal">
+            <div class="hiw-step-num">3</div>
+            <h3>La comunicación comienza</h3>
+            <p>
+                Los profesores publican, los estudiantes interactúan y la administración
+                comparte anuncios. Todo en una red académica organizada, buscable
+                y diseñada para la comunicación universitaria.
+            </p>
+        </div>
+
+    </div>
+</section>
+
+
+<!-- TARGET AUDIENCE -->
+<section class="audience-section">
+    <div class="section-header reveal">
+        <span class="section-eyebrow">Para quién es</span>
+        <h2 class="section-title">Diseñado para cualquier institución académica</h2>
+    </div>
+
+    <div class="audience-grid">
+
+        <div class="audience-card universities reveal">
+            <div>
+                <div class="audience-icon">🏛️</div>
+                <h3>Universidades e institutos</h3>
+                <p>
+                    Escala la comunicación entre facultades, departamentos y miles de estudiantes
+                    con infraestructura de nivel empresarial y herramientas de cumplimiento.
+                </p>
+            </div>
+
+            <div class="audience-stat">
+                <div class="aud-stat-item">
+                    <div class="aud-stat-num">50K+</div>
+                    <div class="aud-stat-label">Usuarios máximos</div>
+                </div>
+
+                <div class="aud-stat-item">
+                    <div class="aud-stat-num">SSO</div>
+                    <div class="aud-stat-label">Integración</div>
+                </div>
+
+                <div class="aud-stat-item">
+                    <div class="aud-stat-num">GDPR</div>
+                    <div class="aud-stat-label">Cumple normativa</div>
+                </div>
+            </div>
+
+            <div class="audience-bg-glow"></div>
+        </div>
+
+
+        <div class="audience-card schools reveal">
+            <div>
+                <div class="audience-icon">🏫</div>
+                <h3>Colegios y escuelas</h3>
+                <p>
+                    Reemplaza los grupos fragmentados de WhatsApp entre padres y profesores
+                    con una plataforma de comunicación estructurada, segura y enfocada en la privacidad
+                    para toda la comunidad educativa.
+                </p>
+            </div>
+
+            <div class="audience-stat">
+                <div class="aud-stat-item">
+                    <div class="aud-stat-num">Gratis</div>
+                    <div class="aud-stat-label">Para empezar</div>
+                </div>
+
+                <div class="aud-stat-item">
+                    <div class="aud-stat-num">Portal</div>
+                    <div class="aud-stat-label">para padres</div>
+                </div>
+
+                <div class="aud-stat-item">
+                    <div class="aud-stat-num">Entorno</div>
+                    <div class="aud-stat-label">seguro</div>
+                </div>
+            </div>
+
+            <div class="audience-bg-glow"></div>
+        </div>
+
+    </div>
+</section>
+
+<!-- STATS + TESTIMONIALS -->
+<section class="social-section" id="testimonials">
+
+    <div class="stats-row reveal">
+        <div class="stat-block">
+            <div class="stat-big">120K+</div>
+            <div class="stat-desc">Estudiantes activos mensuales</div>
+        </div>
+
+        <div class="stat-block">
+            <div class="stat-big">40+</div>
+            <div class="stat-desc">Instituciones asociadas</div>
+        </div>
+
+        <div class="stat-block">
+            <div class="stat-big">4.9★</div>
+            <div class="stat-desc">Calificación promedio en tiendas de apps</div>
+        </div>
+
+        <div class="stat-block">
+            <div class="stat-big">73%</div>
+            <div class="stat-desc">Reducción en la sobrecarga de correos</div>
+        </div>
+    </div>
+
+
+    <div class="testimonials-grid">
+
+        <div class="testimonial-card reveal">
+            <div class="testimonial-stars">★★★★★</div>
+            <p class="testimonial-text">
+                "UPost reemplazó completamente nuestros 15 grupos de WhatsApp.
+                Los estudiantes ahora sí leen los anuncios porque están organizados
+                y priorizados."
+            </p>
+
+            <div class="testimonial-author">
+                <div class="testimonial-avatar" style="background:linear-gradient(135deg,#1e40af,#3b82f6);">SK</div>
+                <div>
+                    <div class="testimonial-name">Sarah Kim</div>
+                    <div class="testimonial-role">Decana de Estudiantes · MIT</div>
+                </div>
+            </div>
+        </div>
+
+
+        <div class="testimonial-card reveal">
+            <div class="testimonial-stars">★★★★★</div>
+            <p class="testimonial-text">
+                "Como profesor, finalmente puedo comunicarme con los 300 estudiantes
+                de mi curso sin que los mensajes se pierdan. El sistema basado en roles
+                cambia completamente la forma de comunicarnos."
+            </p>
+
+            <div class="testimonial-author">
+                <div class="testimonial-avatar" style="background:linear-gradient(135deg,#7c3aed,#a78bfa);">MG</div>
+                <div>
+                    <div class="testimonial-name">Dr. Marco García</div>
+                    <div class="testimonial-role">Profesor · Universidad de Stanford</div>
+                </div>
+            </div>
+        </div>
+
+
+        <div class="testimonial-card reveal">
+            <div class="testimonial-stars">★★★★★</div>
+            <p class="testimonial-text">
+                "Vendí mis libros usados en solo 2 días en el marketplace
+                y encontré grupos de estudio para cada materia.
+                UPost es la app del campus que siempre necesitamos."
+            </p>
+
+            <div class="testimonial-author">
+                <div class="testimonial-avatar" style="background:linear-gradient(135deg,#065f46,#10b981);">AT</div>
+                <div>
+                    <div class="testimonial-name">Amara Toure</div>
+                    <div class="testimonial-role">Estudiante de Ciencias de la Computación · UCL</div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- PRICING -->
+<section class="pricing-section" id="pricing">
+    <div class="section-header reveal">
+        <span class="section-eyebrow">Planes</span>
+        <h2 class="section-title">Planes institucionales que crecen contigo</h2>
+        <p class="section-sub">Precios transparentes y justos para instituciones de todos los tamaños. Sin cargos por mensaje ni costos ocultos.</p>
+    </div>
+
+    <div class="pricing-grid">
+
+        <!-- PLAN 1 -->
+        <div class="pricing-card reveal">
+            <div class="pricing-plan">Prueba gratuita</div>
+
+            <div class="pricing-price">
+                <span class="price-currency">$</span>
+                <span class="price-amount">0</span>
+                <span class="price-period">/ 1 mes</span>
+            </div>
+
+            <p class="pricing-desc">
+                Prueba completa de la plataforma durante 1 mes para evaluar UPost en tu institución.
+            </p>
+
+            <ul class="pricing-features">
+                <li><div class="pricing-check"></div>Acceso completo a todas las funciones</li>
+                <li><div class="pricing-check"></div>Hasta 500 estudiantes</li>
+                <li><div class="pricing-check"></div>Canales oficiales</li>
+                <li><div class="pricing-check"></div>Notificaciones inteligentes</li>
+                <li><div class="pricing-check"></div>Aplicación móvil y web</li>
+            </ul>
+
+            <button class="pricing-cta pricing-cta-outline">Probar gratis</button>
+        </div>
+
+
+        <!-- PLAN 2 -->
+        <div class="pricing-card featured reveal">
+            <div class="pricing-badge">Más popular</div>
+
+            <div class="pricing-plan">Institucional</div>
+
+            <div class="pricing-price">
+                <span class="price-currency">$</span>
+                <span class="price-amount">10</span>
+                <span class="price-period">/ 100 usuarios / mes</span>
+            </div>
+
+            <p class="pricing-desc">
+                Plan escalable para universidades y colegios. Paga solo por la cantidad de usuarios activos.
+            </p>
+
+            <ul class="pricing-features">
+                <li><div class="pricing-check"></div>$10 por cada 100 usuarios</li>
+                <li><div class="pricing-check"></div>Canales ilimitados</li>
+                <li><div class="pricing-check"></div>Permisos basados en roles</li>
+                <li><div class="pricing-check"></div>Gestión de usuarios personalizada</li>
+                <li><div class="pricing-check"></div>Panel de analíticas</li>
+                <li><div class="pricing-check"></div>Soporte prioritario</li>
+            </ul>
+
+            <button class="pricing-cta pricing-cta-white">Comenzar</button>
+        </div>
+
+
+        <!-- PLAN 3 -->
+        <div class="pricing-card reveal">
+            <div class="pricing-plan">Enterprise</div>
+
+            <div class="pricing-price">
+                <span class="price-amount" style="font-size:2rem;">Personalizado</span>
+            </div>
+
+            <p class="pricing-desc">
+                Para redes universitarias grandes e instituciones con múltiples campus.
+            </p>
+
+            <ul class="pricing-features">
+                <li><div class="pricing-check"></div>Usuarios ilimitados</li>
+                <li><div class="pricing-check"></div>Marca personalizada (white-label)</li>
+                <li><div class="pricing-check"></div>Soporte dedicado SLA</li>
+                <li><div class="pricing-check"></div>Opción on-premise</li>
+                <li><div class="pricing-check"></div>Integraciones personalizadas</li>
+                <li><div class="pricing-check"></div>Herramientas de auditoría</li>
+            </ul>
+
+            <button class="pricing-cta pricing-cta-outline">Contactar ventas</button>
+        </div>
+
+    </div>
+</section>
+
+
+<!-- CTA -->
+<section class="cta-section">
+    <div class="cta-bg-orb-1"></div>
+    <div class="cta-bg-orb-2"></div>
+
+    <h2>¿Listo para transformar la<br>comunicación de tu campus?</h2>
+
+    <p>Únete a más de 40 universidades que ya utilizan UPost. La implementación toma menos de una semana.</p>
+
+    <div class="cta-actions">
+        <button class="btn-cta-primary">Comenzar prueba gratis →</button>
+        <button class="btn-cta-ghost">Agendar una demo</button>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <div class="footer-top">
+        <div class="footer-brand">
+            <a class="nav-logo" href="#" style="text-decoration:none;">
+                <div class="nav-logo-icon">UP</div>
+                <span style="color:white;">UPost</span>
+            </a>
+
+            <p>
+                La red social académica que centraliza la comunicación universitaria
+                y reemplaza los grupos de chat fragmentados.
+            </p>
+        </div>
+        <div>
+            <div class="footer-col-title">Producto</div>
+            <ul class="footer-links">
+                <li><a href="#">Funciones</a></li>
+                <li><a href="#">Planes</a></li>
+                <li><a href="#">Novedades</a></li>
+                <li><a href="#">Hoja de ruta</a></li>
+                <li><a href="#">Documentación API</a></li>
+            </ul>
+        </div>
+        <div>
+            <div class="footer-col-title">Empresa</div>
+            <ul class="footer-links">
+                <li><a href="#">Sobre nosotros</a></li>
+                <li><a href="#">Blog</a></li>
+                <li><a href="#">Carreras</a></li>
+                <li><a href="#">Prensa</a></li>
+                <li><a href="#">Contacto</a></li>
+            </ul>
+        </div>
+        <div>
+            <div class="footer-col-title">Soporte</div>
+            <ul class="footer-links">
+                <li><a href="#">Centro de ayuda</a></li>
+                <li><a href="#">Estado del sistema</a></li>
+                <li><a href="#">Comunidad</a></li>
+                <li><a href="#">Seguridad</a></li>
+                <li><a href="#">GDPR</a></li>
+            </ul>
+        </div>
+    </div>
+    <div class="footer-divider"></div>
+    <div class="footer-bottom">
+        <div>
+            <div class="footer-copy">© 2026 UPost, Inc. Todos los derechos reservados.</div>
+            <div class="footer-legal" style="margin-top:6px;">
+                <a href="#">Política de privacidad</a>
+                <a href="#">Términos de servicio</a>
+                <a href="#">Política de cookies</a>
+            </div>
+        </div>
+        <div class="footer-socials">
+            <a class="social-icon" href="#" title="Twitter/X">𝕏</a>
+            <a class="social-icon" href="#" title="LinkedIn">in</a>
+            <a class="social-icon" href="#" title="Instagram">ig</a>
+            <a class="social-icon" href="#" title="GitHub">gh</a>
+        </div>
+    </div>
+</footer>
+
+<script>
+    // Nav scroll
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+        navbar.classList.toggle('scrolled', window.scrollY > 20);
+    });
+
+    // Reveal on scroll
+    const reveals = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry, i) => {
+            if (entry.isIntersecting) {
+                setTimeout(() => { entry.target.classList.add('visible'); }, i * 80);
+                observer.unobserve(entry.target);
+            }
+        });
+    }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+    reveals.forEach(el => observer.observe(el));
+
+    // Stagger reveal children
+    document.querySelectorAll('.features-grid, .hiw-steps, .pricing-grid, .testimonials-grid, .audience-grid').forEach(grid => {
+        const children = grid.querySelectorAll('.reveal');
+        children.forEach((child, i) => {
+            child.style.transitionDelay = `${i * 0.1}s`;
+        });
+    });
+</script>
+</body>
+</html>
